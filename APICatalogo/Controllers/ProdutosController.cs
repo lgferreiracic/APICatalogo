@@ -9,6 +9,9 @@ namespace APICatalogo.Controllers
     [ApiController]
     public class ProdutosController : ControllerBase
     {
+        /// <summary>
+        /// Controller responsável por gerenciar produtos do catálogo.
+        /// </summary>
         private readonly AppDbContext _context;
 
         public ProdutosController(AppDbContext context)
@@ -16,6 +19,10 @@ namespace APICatalogo.Controllers
             _context = context;
         }
 
+        /// <summary>
+        /// Retorna até 10 produtos cadastrados.
+        /// </summary>
+        /// <returns>Lista de produtos.</returns>
         [HttpGet]
         public ActionResult<IEnumerable<Produto>> Get()
         {
@@ -40,6 +47,11 @@ namespace APICatalogo.Controllers
             }
         }
 
+        /// <summary>
+        /// Retorna os detalhes de um produto por identificador.
+        /// </summary>
+        /// <param name="id">Identificador do produto</param>
+        /// <returns>Objeto Produto quando encontrado.</returns>
         [HttpGet("{id:int}", Name="ObterProduto")]
         public ActionResult<Produto> Get(int id)
         {
@@ -60,6 +72,11 @@ namespace APICatalogo.Controllers
             }
         }
 
+        /// <summary>
+        /// Cria um novo produto.
+        /// </summary>
+        /// <param name="produto">Objeto Produto a ser criado</param>
+        /// <returns>CreatedAtRoute apontando para o novo recurso</returns>
         [HttpPost]
         public ActionResult Post(Produto produto)
         {
@@ -83,6 +100,12 @@ namespace APICatalogo.Controllers
             }
         }
 
+        /// <summary>
+        /// Atualiza um produto existente.
+        /// </summary>
+        /// <param name="id">Identificador do produto a atualizar</param>
+        /// <param name="produto">Objeto Produto com os novos dados</param>
+        /// <returns>Objeto atualizado em caso de sucesso</returns>
         [HttpPut("{id:int}")]
         public ActionResult Put(int id, Produto produto)
         {
@@ -105,6 +128,11 @@ namespace APICatalogo.Controllers
             }
         }
 
+        /// <summary>
+        /// Remove o produto especificado pelo identificador.
+        /// </summary>
+        /// <param name="id">Identificador do produto a remover</param>
+        /// <returns>Objeto removido em caso de sucesso</returns>
         [HttpDelete("{id:int}")]
         public ActionResult Delete(int id)
         {

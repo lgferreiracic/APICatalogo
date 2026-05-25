@@ -9,6 +9,9 @@ namespace APICatalogo.Controllers
     [ApiController]
     public class CategoriasController : ControllerBase
     {
+        /// <summary>
+        /// Controller responsável por gerenciar categorias do catálogo.
+        /// </summary>
         private readonly AppDbContext _context;
 
         public CategoriasController(AppDbContext context)
@@ -16,6 +19,10 @@ namespace APICatalogo.Controllers
             _context = context;
         }
 
+        /// <summary>
+        /// Retorna todas as categorias com os produtos associados.
+        /// </summary>
+        /// <returns>Lista de categorias com coleção de produtos em cada item.</returns>
         [HttpGet("produtos")]
         public ActionResult<IEnumerable<Categoria>> GetCategoriasProdutos()
         {
@@ -35,6 +42,10 @@ namespace APICatalogo.Controllers
             }
         }
 
+        /// <summary>
+        /// Retorna até 10 categorias (sem produtos).
+        /// </summary>
+        /// <returns>Lista de categorias.</returns>
         [HttpGet]
         public ActionResult<IEnumerable<Categoria>> Get()
         {
@@ -59,6 +70,11 @@ namespace APICatalogo.Controllers
             }
         }
 
+        /// <summary>
+        /// Retorna os detalhes de uma categoria por identificador.
+        /// </summary>
+        /// <param name="id">Identificador da categoria</param>
+        /// <returns>Objeto Categoria quando encontrado.</returns>
         [HttpGet("{id:int}", Name ="ObterCategoria")]
         public ActionResult<Categoria> Get(int id)
         {
@@ -81,6 +97,11 @@ namespace APICatalogo.Controllers
             }
         }
 
+        /// <summary>
+        /// Cria uma nova categoria.
+        /// </summary>
+        /// <param name="categoria">Objeto Categoria a ser criado</param>
+        /// <returns>CreatedAtRoute apontando para o novo recurso</returns>
         [HttpPost]
         public ActionResult Post(Categoria categoria)
         {
@@ -104,6 +125,12 @@ namespace APICatalogo.Controllers
             }
         }
 
+        /// <summary>
+        /// Atualiza uma categoria existente.
+        /// </summary>
+        /// <param name="id">Identificador da categoria a atualizar</param>
+        /// <param name="categoria">Objeto Categoria com os novos dados</param>
+        /// <returns>Objeto atualizado em caso de sucesso</returns>
         [HttpPut]
         public ActionResult Put(int id, Categoria categoria)
         {
@@ -126,6 +153,11 @@ namespace APICatalogo.Controllers
             }
         }
 
+        /// <summary>
+        /// Remove a categoria especificada pelo identificador.
+        /// </summary>
+        /// <param name="id">Identificador da categoria a remover</param>
+        /// <returns>Objeto removido em caso de sucesso</returns>
         [HttpDelete]
         public ActionResult Delete(int id)
         {
