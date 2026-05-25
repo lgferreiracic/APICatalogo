@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/Itens de Solução/">
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="APICatalogo/APICatalogo.csproj" />
+  <Project Path="APICatalogoXUnitTests/APICatalogoXUnitTests.csproj" Id="6cbc7a23-6a53-412b-90a6-c3c584b2b329" />
+</Solution>
